@@ -1,7 +1,7 @@
 import * as d3 from "d3";
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 
-export type ChenModel = {
+export type CapabilityModel = {
   name: string;
   model: string;
   date: string;
@@ -25,7 +25,7 @@ export type DisclosureRow = {
 };
 
 type Filters = {
-  models: ChenModel[];
+  models: CapabilityModel[];
   organizations: string[];
   access: string;
   setAccess: (value: string) => void;
@@ -79,7 +79,7 @@ function monthSpan(start: string, end: string) {
   return months;
 }
 
-function matchesSearch(model: ChenModel, search: string) {
+function matchesSearch(model: CapabilityModel, search: string) {
   if (!search) return true;
   return `${model.name} ${model.organization}`.toLowerCase().includes(search.toLowerCase());
 }
@@ -121,9 +121,9 @@ function releaseLabel(iso: string) {
   return d3.utcFormat("%b %d, %Y")(utcDate(iso)).replace(" 0", " ");
 }
 
-function frontierSteps(models: ChenModel[], access: string) {
+function frontierSteps(models: CapabilityModel[], access: string) {
   let best = -Infinity;
-  const steps: ChenModel[] = [];
+  const steps: CapabilityModel[] = [];
   for (const model of models.filter((item) => item.access === access && item.eci != null).sort((a, b) => a.date.localeCompare(b.date))) {
     if (model.eci! > best) {
       best = model.eci!;
@@ -135,7 +135,7 @@ function frontierSteps(models: ChenModel[], access: string) {
 
 function FilterBar({ filters, extra }: { filters: Filters; extra?: ReactNode }) {
   return (
-    <div className="chen-controls">
+    <div className="measure-controls">
       <label>
         Access
         <select value={filters.access} onChange={(event) => filters.setAccess(event.target.value)}>
@@ -164,7 +164,7 @@ function FilterBar({ filters, extra }: { filters: Filters; extra?: ReactNode }) 
   );
 }
 
-function Mark({ model, x, y, selected, dimmed }: { model: ChenModel; x: number; y: number; selected: boolean; dimmed: boolean }) {
+function Mark({ model, x, y, selected, dimmed }: { model: CapabilityModel; x: number; y: number; selected: boolean; dimmed: boolean }) {
   const color = selected ? "#F5B971" : undefined;
   const opacity = dimmed ? 0.16 : 1;
   if (model.access === "Closed weights") {
@@ -178,12 +178,12 @@ function Mark({ model, x, y, selected, dimmed }: { model: ChenModel; x: number; 
 
 type Tip = { x: number; y: number; text: string } | null;
 
-function ChenTip({ tip }: { tip: Tip }) {
+function MeasureTip({ tip }: { tip: Tip }) {
   if (!tip) return null;
   const left = Math.min(Math.max(tip.x + 14, 8), window.innerWidth - 280);
   const top = Math.min(tip.y + 14, window.innerHeight - 160);
   return (
-    <div className="chen-tip" style={{ left, top }} role="tooltip">
+    <div className="measure-tip" style={{ left, top }} role="tooltip">
       {tip.text}
     </div>
   );
@@ -243,8 +243,8 @@ function DateNavigator({
     svg.append("g").attr("class", "time-brush date-navigator-brush").call(brush).call(brush.move, [x(utcDate(start)), x(d3.utcDay.offset(utcDate(end), 1))]);
   }, [points, min, max, start, end]);
   return (
-    <div className="chen-navigator" data-chart-keys="true">
-      <div className="chen-navigator-head">
+    <div className="measure-navigator" data-chart-keys="true">
+      <div className="measure-navigator-head">
         <strong>{label}</strong>
         <span>{start === end ? start : `${start} – ${end}`}</span>
         <button type="button" disabled={full} onClick={() => onChange(min, max)}>Reset window</button>
@@ -272,7 +272,7 @@ export function CapabilityTime(props: Filters) {
   const inWindow = props.models.filter((model) => model.eci != null && model.date >= start && model.date <= end);
   const leaderIds = new Set([...open, ...closed].map((model) => model.model));
   const plotted = frontiersOnly ? inWindow.filter((model) => leaderIds.has(model.model)) : inWindow;
-  const carried = (steps: ChenModel[]) => {
+  const carried = (steps: CapabilityModel[]) => {
     const prior = [...steps].reverse().find((model) => model.date < start);
     const inside = steps.filter((model) => model.date >= start && model.date <= end);
     return prior ? [{ ...prior, date: start }, ...inside] : inside;
@@ -286,8 +286,8 @@ export function CapabilityTime(props: Filters) {
   const span = yExtent[0] === yExtent[1] ? 1 : (yExtent[1] ?? 1) - (yExtent[0] ?? 0);
   const x = d3.scaleTime().domain([new Date(start), new Date(end)]).range([chart.left, width - chart.right]);
   const y = d3.scaleLinear().domain([(yExtent[0] ?? 0) - span * 0.07, (yExtent[1] ?? 1) + span * 0.07]).range([height - chart.bottom, chart.top]);
-  const line = d3.line<ChenModel>().x((model) => x(new Date(model.date))).y((model) => y(model.eci!)).curve(d3.curveStepAfter);
-  function showFrontier(event: ReactPointerEvent<SVGPathElement>, steps: ChenModel[], access: string) {
+  const line = d3.line<CapabilityModel>().x((model) => x(new Date(model.date))).y((model) => y(model.eci!)).curve(d3.curveStepAfter);
+  function showFrontier(event: ReactPointerEvent<SVGPathElement>, steps: CapabilityModel[], access: string) {
     const svg = event.currentTarget.ownerSVGElement;
     const matrix = svg?.getScreenCTM()?.inverse();
     if (!svg || !matrix) return;
@@ -305,8 +305,8 @@ export function CapabilityTime(props: Filters) {
     });
   }
   return (
-    <section className="chen-fit" onPointerLeave={() => setTip(null)}>
-      <header className="chen-head">
+    <section className="measure-fit" onPointerLeave={() => setTip(null)}>
+      <header className="measure-head">
         <div>
           <p className="eyebrow">02 / Capability · time</p>
           <h2>ECI by release date</h2>
@@ -325,8 +325,8 @@ export function CapabilityTime(props: Filters) {
           }
         />
       </header>
-      <div className="chen-chart">
-        <div className="chen-legend">
+      <div className="measure-chart">
+        <div className="measure-legend">
           {orgs.slice(0, 8).map((organization) => (
             <span key={organization}>
               <i style={{ background: orgColor(organization, orgs) }} /> {organization || "Not recorded"}
@@ -380,7 +380,7 @@ export function CapabilityTime(props: Filters) {
         </svg>
         <DateNavigator label="Release date · this chart only" points={navPoints} min={bounds[0]} max={bounds[1]} start={start < bounds[0] ? bounds[0] : start} end={end > bounds[1] ? bounds[1] : end} onChange={(nextStart, nextEnd) => { setStart(nextStart); setEnd(nextEnd); }} />
       </div>
-      <ChenTip tip={tip} />
+      <MeasureTip tip={tip} />
     </section>
   );
 }
@@ -435,8 +435,8 @@ export function CapabilityCompute(props: Filters) {
   const place = (value: number) => ((value - difference.domain()[0]) / (difference.domain()[1] - difference.domain()[0])) * 100;
   const matchedIds = new Set(peers.map((item) => item.model.model));
   return (
-    <section className="chen-flow" onPointerLeave={() => setTip(null)}>
-      <header className="chen-head">
+    <section className="measure-flow" onPointerLeave={() => setTip(null)}>
+      <header className="measure-head">
         <div>
           <p className="eyebrow">02 / Capability · compute</p>
           <h2>Recorded compute and ECI</h2>
@@ -452,10 +452,10 @@ export function CapabilityCompute(props: Filters) {
           }
         />
       </header>
-      <div className="chen-columns">
-      <div className="chen-main">
-      <div className="chen-chart">
-        <p className="chen-note">{points.length} models with positive FLOP · {missing} missing FLOP in this window. Point size is a parameter bin, not an area scale.</p>
+      <div className="measure-columns">
+      <div className="measure-main">
+      <div className="measure-chart">
+        <p className="measure-note">{points.length} models with positive FLOP · {missing} missing FLOP in this window. Point size is a parameter bin, not an area scale.</p>
         <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Training FLOP against ECI. Color is access. Size is a parameter bin.">
           {y.ticks(5).map((tick) => (
             <g key={tick}>
@@ -495,8 +495,8 @@ export function CapabilityCompute(props: Filters) {
         <DateNavigator label="Release date · this chart only" points={navPoints} min={bounds[0]} max={bounds[1]} start={start < bounds[0] ? bounds[0] : start} end={end > bounds[1] ? bounds[1] : end} onChange={(nextStart, nextEnd) => { setStart(nextStart); setEnd(nextEnd); }} />
       </div>
       </div>
-      <aside className="chen-side-stack">
-      <section className="chen-block">
+      <aside className="measure-side-stack">
+      <section className="measure-block">
         <div className="match-head">
           <div>
             <p className="eyebrow">ECI differences</p>
@@ -569,10 +569,10 @@ export function CapabilityCompute(props: Filters) {
             })}
           </div>
         ) : (
-          <p className="chen-note">Select a model with recorded parameters and training FLOP.</p>
+          <p className="measure-note">Select a model with recorded parameters and training FLOP.</p>
         )}
       </section>
-      <section className="chen-block">
+      <section className="measure-block">
         <div className="dist-head">
           <p className="eyebrow">Input distributions</p>
           <div className="dist-legend">
@@ -588,7 +588,7 @@ export function CapabilityCompute(props: Filters) {
       </section>
       </aside>
       </div>
-      <ChenTip tip={tip} />
+      <MeasureTip tip={tip} />
     </section>
   );
 }
@@ -603,7 +603,7 @@ function DistributionPlot({
 }: {
   title: string;
   axis: string;
-  models: ChenModel[];
+  models: CapabilityModel[];
   field: "parameters" | "flop";
   matched: Set<string>;
   marker: number | null;
@@ -754,15 +754,15 @@ export function DisclosureChart({ rows }: { rows: DisclosureRow[] }) {
   }
   const lastGlobal = [...global].reverse().find((row) => row?.rate != null);
   return (
-    <section className="chen-fit" onPointerLeave={() => { setTip(null); setHoverPeriod(null); }}>
-      <header className="chen-head">
+    <section className="measure-fit" onPointerLeave={() => { setTip(null); setHoverPeriod(null); }}>
+      <header className="measure-head">
         <div>
           <p className="eyebrow">05 / Adoption · disclosure</p>
           <h2>Math papers that disclose AI use</h2>
         </div>
         <button onClick={() => setPopulation(population === "all" ? "panel" : "all")}>{population === "all" ? "Senior-author panel" : "All authors"}</button>
       </header>
-      <div className="chen-chart">
+      <div className="measure-chart">
         <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Global mathematics AI disclosure trend and a heatmap of fields by month. Drag the time range below." data-chart-keys="true">
           <defs>
             <pattern id="disclosure-missing" patternUnits="userSpaceOnUse" width="5" height="5">
@@ -770,8 +770,8 @@ export function DisclosureChart({ rows }: { rows: DisclosureRow[] }) {
               <path d="M0,5 L5,0" stroke="#64748b" strokeWidth="1" />
             </pattern>
           </defs>
-          <text className="chen-ink" x="12" y="28">Global · all mathematics</text>
-          <text className="chen-ink chen-ink-strong" x="12" y="52">{lastGlobal?.rate == null ? "—" : `${lastGlobal.rate.toFixed(1)}%`}</text>
+          <text className="measure-ink" x="12" y="28">Global · all mathematics</text>
+          <text className="measure-ink measure-ink-strong" x="12" y="52">{lastGlobal?.rate == null ? "—" : `${lastGlobal.rate.toFixed(1)}%`}</text>
           {[0, 100].map((tick) => (
             <g key={tick}>
               <line className="grid-line" x1={left} x2={right} y1={lineY(tick)} y2={lineY(tick)} />
@@ -820,7 +820,7 @@ export function DisclosureChart({ rows }: { rows: DisclosureRow[] }) {
           <g ref={brushRef} className="time-brush research-brush" transform={`translate(0 ${heatBottom + 46})`} />
         </svg>
       </div>
-      <ChenTip tip={tip} />
+      <MeasureTip tip={tip} />
     </section>
   );
 }

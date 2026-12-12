@@ -1,6 +1,6 @@
 import { LabIntervals, HiringArea } from "./AddedCharts";
 import { GeographyAtlas } from "./GeographyAtlas";
-import { CapabilityCompute, CapabilityTime, DisclosureChart } from "./ChenCharts";
+import { CapabilityCompute, CapabilityTime, DisclosureChart } from "./MeasureCharts";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type RaceModel = {
@@ -191,18 +191,18 @@ function Chapter({
   );
 }
 
-function TianOriginalAnimation() {
+function FrontierRace() {
   return (
-    <section className="chapter tian-page" id="race-original">
-      <div className="tian-intro">
+    <section className="chapter race-page" id="race-original">
+      <div className="race-intro">
         <p className="eyebrow">01 / Race · 1950–2026</p>
         <h2>Running the <span>frontier</span></h2>
         <p>The track is empty in 1950. Then a lone runner appears. Over the next seventy-six years, others will catch up, surge ahead, and open entirely new paths. Crowded compute ranges are stretched, so distance is not a direct ratio.</p>
       </div>
       <iframe
         title="Running the Frontier"
-        src="./tian/index.html?embed=1&v=6"
-        className="tian-frame"
+        src="./frontier-race/index.html?embed=1&v=6"
+        className="race-frame"
       />
     </section>
   );
@@ -262,7 +262,7 @@ export default function App() {
     return true;
   });
 
-  const chenFilters = {
+  const capabilityFilters = {
     models: capabilityModels,
     organizations,
     access: accessFilter,
@@ -302,7 +302,7 @@ export default function App() {
     },
     {
       label: "01 Race · original",
-      node: <TianOriginalAnimation />,
+      node: <FrontierRace />,
     },
     {
       label: "02 · Capability",
@@ -317,16 +317,16 @@ export default function App() {
     {
       label: "02 Capability · time",
       node: (
-        <section className="chapter chen-page" id="eci">
-          <CapabilityTime {...chenFilters} />
+        <section className="chapter measure-page" id="eci">
+          <CapabilityTime {...capabilityFilters} />
         </section>
       ),
     },
     {
       label: "02 Capability · compute",
       node: (
-        <section className="chapter chen-page chen-flow-page" id="compute">
-          <CapabilityCompute {...chenFilters} />
+        <section className="chapter measure-page measure-flow-page" id="compute">
+          <CapabilityCompute {...capabilityFilters} />
         </section>
       ),
     },
@@ -343,7 +343,7 @@ export default function App() {
     {
       label: "03 Geography",
       node: (
-        <section className="chapter shan-page" id="geography">
+        <section className="chapter geography-page" id="geography">
           <GeographyAtlas />
         </section>
       ),
@@ -390,7 +390,7 @@ export default function App() {
     {
       label: "05 Disclosure",
       node: (
-        <section className="chapter chen-page" id="math">
+        <section className="chapter measure-page" id="math">
           <DisclosureChart rows={data.mathDisclosure.rows} />
         </section>
       ),

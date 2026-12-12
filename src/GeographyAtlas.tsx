@@ -368,8 +368,8 @@ export function GeographyAtlas() {
   useEffect(() => {
     const controller = new AbortController();
     Promise.all([
-      fetch("./shan/datasets.json", { signal: controller.signal }).then((response) => response.json()),
-      fetch("./shan/world.geojson", { signal: controller.signal }).then((response) => response.json()),
+      fetch("./geography/datasets.json", { signal: controller.signal }).then((response) => response.json()),
+      fetch("./geography/world.geojson", { signal: controller.signal }).then((response) => response.json()),
     ])
       .then(([data, geography]) => {
         setDatasets(data);

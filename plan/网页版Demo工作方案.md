@@ -1,6 +1,6 @@
 # 网页版 Demo 工作方案
 
-状态：方案（已二次审查并完善视觉与细节规范，尚未改代码）。依据是 `plan/` 里的数据集说明、Chen / Shan / Tian 三份现有工作说明，以及 `DV_project/course_project_description.md`。
+状态：方案（已二次审查并完善视觉与细节规范，尚未改代码）。依据是 `plan/` 里的数据集说明、能力与披露 / 地理图集 / 训练算力赛道 三份现有工作说明，以及 `DV_project/course_project_description.md`。
 
 下文把内容分成三类：
 
@@ -47,7 +47,7 @@ Git 历史里已经删掉的模型对比、工作问卷和用途小图不算现�
 - **封面引言**：
   > How did a recorded training run turn from a solitary experiment into a crowded track?
 - **问题**：训练算力的记录是怎样从一次孤立实验变成拥挤赛道的？
-- **主图**：Tian 的 Canvas 赛道（改造：统一为深色精密赛道风格，默认精简播放关键节点）。
+- **主图**：训练算力赛道 的 Canvas 赛道（改造：统一为深色精密赛道风格，默认精简播放关键节点）。
 - **叙事展开**：空赛道起幕，Theseus 在 1950 年以 40 FLOP 入场。
   > Each runner is a model. Distance to the right is recorded training compute, not intelligence. Lanes are parameter-count bands. Color is one displayed domain.
   精简主线只停靠关键里程碑：Perceptron → 跨越 10^6、10^9、10^15 FLOP → AlexNet → Transformer → GPT-3 → FLAN 137B（10^24）→ Grok 3（10^26）。完整 76 年细粒度旁白保留在 Explore。
@@ -61,7 +61,7 @@ Git 历史里已经删掉的模型对比、工作问卷和用途小图不算现�
 - **封面引言**：
   > Since 2023, how has measured capability moved, and does a similar training effort land on a similar score?
 - **问题**：2023 年以来，测得的综合能力如何演进？相近的训练投入是否一定得到相近分数？
-- **主图**：Chen 的 ECI 时间图（新增垂直置信区间）→ FLOP–ECI 散点图；matched-ECI 改为选中模型后的侧边比较抽屉，不单独占一整章。
+- **主图**：能力与披露 的 ECI 时间图（新增垂直置信区间）→ FLOP–ECI 散点图；matched-ECI 改为选中模型后的侧边比较抽屉，不单独占一整章。
 - **叙事展开**：从算力赛道切入 2023–2026 的能力坐标系。纵轴为 ECI，形状区分开放（圆）、封闭（方）与其他（菱形），两条中性线标注开放与封闭前沿。
   > ECI is an index, not a percentage. These scores come from the current snapshot; they are not a live leaderboard from each release day.
   悬停或选中任意模型时，沿 **Y 轴绘制垂直置信区间（`eci_ci_low`–`eci_ci_high`）**；默认不全量展开，避免 274 条竖线遮挡前沿趋势。
@@ -75,7 +75,7 @@ Git 历史里已经删掉的模型对比、工作问卷和用途小图不算现�
 - **封面引言**：
   > Do the organizations that build the models, the countries with the highest scores, and the rooms that house the machines belong to the same places?
 - **问题**：模型研发、最高能力与物理机房是否落在同一批国家？
-- **主图**：Shan 的二维 Equal Earth 地图（改造：保留三个叙事预设按序切换，三维柱移入 Explore）。
+- **主图**：地理图集 的二维 Equal Earth 地图（改造：保留三个叙事预设按序切换，三维柱移入 Explore）。
 - **叙事展开**：依次切换三个叙事视图：
   1. 累计发布的 AI 模型数（面积编码）
   2. 截至所选年份的各国最高 ECI（等大圆点 + 感知均匀顺序色阶）
@@ -111,7 +111,7 @@ Git 历史里已经删掉的模型对比、工作问卷和用途小图不算现�
   > An open posting is an advertisement, not a hire and not a headcount. One posting can cover several seats or stay up after it is filled.
 - **05B · 学术采用痕迹（2023-01 至 2026-09）**
   - **问题**：arXiv 数学论文中，公开承认使用 AI 的比例何时上升、不同子领域差异多大？
-  - **主图**：Chen 的 Global 总体折线 + 18 子领域 × 月份热力图（改造：暗底亮度反转色阶，确保高比例更亮、零值沉底、缺月斜线纹理）。
+  - **主图**：能力与披露 的 Global 总体折线 + 18 子领域 × 月份热力图（改造：暗底亮度反转色阶，确保高比例更亮、零值沉底、缺月斜线纹理）。
   > A disclosure is not proof of use, and a missing sentence is not proof of absence. The global rate is not the average of the fields.
 - **结论**：能力扩张的同一时期，前沿实验室的招聘远不止研究岗位，数学论文的公开披露率也在攀升——二者共同呈现了 AI 向组织与科研实践渗透的侧面。
 
@@ -171,15 +171,15 @@ The system is what the race alone could never explain.
 
 | 章节 | 图表 | 类别 | 来源 | 在主线中的角色 |
 | --- | --- | --- | --- | --- |
-| 序章 | 训练算力赛道 | 改造 | Tian | 开场，默认精简关键节点 |
-| 第一幕 | ECI 时间图 + 垂直置信区间 | 已有 + 新增编码 | Chen（`eci_ci_low/high`） | 能力演进主图 |
-| 第一幕 | FLOP–ECI 散点 | 已有 | Chen | 投入与能力关系 |
-| 第一幕 | matched-ECI | 改造 | Chen | 散点选中后的侧边比较面板 |
-| 第二幕 | 世界地图三预设 | 改造 | Shan | 地理分布主图（默认二维） |
+| 序章 | 训练算力赛道 | 改造 | 训练算力赛道 | 开场，默认精简关键节点 |
+| 第一幕 | ECI 时间图 + 垂直置信区间 | 已有 + 新增编码 | 能力与披露（`eci_ci_low/high`） | 能力演进主图 |
+| 第一幕 | FLOP–ECI 散点 | 已有 | 能力与披露 | 投入与能力关系 |
+| 第一幕 | matched-ECI | 改造 | 能力与披露 | 散点选中后的侧边比较面板 |
+| 第二幕 | 世界地图三预设 | 改造 | 地理图集 | 地理分布主图（默认二维） |
 | 第三幕 | 实验室可用算力区间图 | 新增（必做） | `ai_chip_users/year_end_by_lab.csv` | 显式不确定性主图 |
 | 第三幕 | 芯片所有权季度格局 | 新增（可选） | `ai_chip_owners/quarters_by_chip_type.csv` | 主线稳定后有余力再加 |
 | 第四幕 4A | 招聘构成堆叠面积图 | 新增（必做） | `frontier_lab_hiring_open_roles_by_category.csv` | 组织投入对比 |
-| 第四幕 4B | 数学论文披露折线 + 热力图 | 已有（配色改造） | Chen | 学术采用痕迹 |
+| 第四幕 4B | 数学论文披露折线 + 热力图 | 已有（配色改造） | 能力与披露 | 学术采用痕迹 |
 | Explore | 完整赛道、三维地图、导出、机构/时间自由筛选 | 已有功能下沉 | 三人 | 不干扰主叙事阅读节奏 |
 
 **明确不纳入本版的数据**：AI 公司融资/收入/使用量、88 个单项基准分数与 EDI（口径零散、易分散主线焦点）。
@@ -215,9 +215,9 @@ The system is what the race alone could never explain.
 
 ## 5. 现有作品收敛与改造
 
-- **Tian**：保留双层 Canvas、参数量赛道、领域色、前沿环和旁白结构；重绘为深色精密底板，移除米纸边框与厚重投影；将 `app.js` 封装为支持 `mount(container, options)` / `destroy()` 的独立模块，避免切换章节时残留 `requestAnimationFrame`。
-- **Chen**：保留全部数据规则（完整历史前沿、FLOP 缺失不补零、数学各自独立分母）。主线隐藏全局多选机构框和双独立时间条，仅保留核心图表、单模型点选与三个预设示例；完整筛选留在 Explore。matched-ECI 固定默认 1.25× 阈值收入侧边面板。
-- **Shan**：保留 Equal Earth、面积成正比圆、ECI 等大点、排名与时间播放。主线移除 Midnight/Daylight 切换器与三维入口，由全站统一深色主题接管；三维柱（deck.gl 懒加载）与 CSV/SVG 导出全部收进 Explore。
+- **训练算力赛道**：保留双层 Canvas、参数量赛道、领域色、前沿环和旁白结构；重绘为深色精密底板，移除米纸边框与厚重投影；将 `app.js` 封装为支持 `mount(container, options)` / `destroy()` 的独立模块，避免切换章节时残留 `requestAnimationFrame`。
+- **能力与披露**：保留全部数据规则（完整历史前沿、FLOP 缺失不补零、数学各自独立分母）。主线隐藏全局多选机构框和双独立时间条，仅保留核心图表、单模型点选与三个预设示例；完整筛选留在 Explore。matched-ECI 固定默认 1.25× 阈值收入侧边面板。
+- **地理图集**：保留 Equal Earth、面积成正比圆、ECI 等大点、排名与时间播放。主线移除 Midnight/Daylight 切换器与三维入口，由全站统一深色主题接管；三维柱（deck.gl 懒加载）与 CSV/SVG 导出全部收进 Explore。
 - **公共外壳**：删除三套重复页头、页脚与“About the data”说明，统一由页面顶部精简导航和底部方法论弹窗承担。
 
 ---
@@ -247,7 +247,7 @@ The system is what the race alone could never explain.
 
 - **开放 vs 封闭（第一幕）**：开放权重 `#38BDF8`（冷青），封闭权重 `#F59E0B`（暖琥珀），其他 `#64748B`（中性灰）。前沿阶梯线使用高明度中性灰 `#CBD5E1`（实线开放 / 虚线封闭），避免与散点机构色冲突。
 - **连续量顺序色阶（暗底强制“高值更亮”）**：
-  - ECI（第二幕地图）：沿用 Shan 的感知均匀紫色插值，暗底从低值 `#3B2A54` 到高值 `#E9D5FF`。
+  - ECI（第二幕地图）：沿用 地理图集 的感知均匀紫色插值，暗底从低值 `#3B2A54` 到高值 `#E9D5FF`。
   - 数学披露热力图（第四幕 4B）：**不得直接沿用白底 YlGnBu**（否则高值变暗、低值发亮，逻辑反转）。改为暗底单调增亮色阶（如 `#132030` → `#1E566E` → `#38A3A5` → `#B8F2E6`），真实 0% 落最暗端，缺月用 45° 半透明斜线纹理区分。
 - **分类色（最多 5–6 色，保持相近明度避免视觉偏重）**：
   - 招聘 5 类（第四幕 4A）：Research `#60A5FA`、Compute `#34D399`、Product `#A78BFA`、Go-to-market `#FBBF24`、Corporate `#94A3B8`。
@@ -295,8 +295,8 @@ The system is what the race alone could never explain.
    └─ src/explore/        全量筛选、三维地图（懒加载）、导出工具
 ```
 
-- **框架选型**：Vite + React + TypeScript。Shan 的 React 代码直接迁入；Chen 的 D3 图封装为带 `ResizeObserver` 和销毁清理的 React 组件；Tian 的 Canvas 拆为纯 JS/TS 引擎，通过 `useEffect` 挂载与销毁。
-- **数据管线**：沿用 Chen 的确定性构建与 manifest 哈希校验。浏览器绝不直接拉取 29 MB 的招聘全文表或 3.9 MB 的 `eci_bootstraps.json`。所有预处理脚本记录快照日期，页脚统一署名 Epoch AI（CC BY 4.0）与 Natural Earth（Public Domain）。
+- **框架选型**：Vite + React + TypeScript。地理图集 的 React 代码直接迁入；能力与披露 的 D3 图封装为带 `ResizeObserver` 和销毁清理的 React 组件；训练算力赛道 的 Canvas 拆为纯 JS/TS 引擎，通过 `useEffect` 挂载与销毁。
+- **数据管线**：沿用 能力与披露 的确定性构建与 manifest 哈希校验。浏览器绝不直接拉取 29 MB 的招聘全文表或 3.9 MB 的 `eci_bootstraps.json`。所有预处理脚本记录快照日期，页脚统一署名 Epoch AI（CC BY 4.0）与 Natural Earth（Public Domain）。
 - **时间轴策略**：不强行共用全局时间滑块。序章（1950–2026）、第一幕（2023–2026）、第二幕（按数据集年/月）、第四幕 4A（2026.03–10）与 4B（2023.01–2026.09）各自维护章节预设时间窗，避免误导读者以为时间轴完全对齐。
 - **性能与降级**：deck.gl 仅在用户进入 Explore 三维模式时动态 `import()`；主线二维地图与所有分析图均不依赖 WebGL。
 
@@ -306,7 +306,7 @@ The system is what the race alone could never explain.
 
 1. **冻结范围与设计 Token**：确认本方案中的图表清单与第 6 节色值/字体 Token；核对三人本地 CSV 与统一 `data/` 的行数差异并归档。
 2. **搭建统一外壳与视觉基座**：完成深色样式系统、等宽数字排版、章节导航、统一 Tooltip/Legend 组件与空章节骨架，先跑通 5–8 分钟的滚动节奏。
-3. **分批迁移现有图表**：按 Tian → Chen → Shan 顺序迁入并套用新色板（特别注意 Tian 暗底重绘与 Chen 数学热力图暗底亮度反转）。每迁移一张做数值回归核对（Theseus 40 FLOP、代表模型 ECI、美国模型数、代表园区 H100e）。
+3. **分批迁移现有图表**：按 训练算力赛道 → 能力与披露 → 地理图集 顺序迁入并套用新色板（特别注意 训练算力赛道 暗底重绘与 能力与披露 数学热力图暗底亮度反转）。每迁移一张做数值回归核对（Theseus 40 FLOP、代表模型 ECI、美国模型数、代表园区 H100e）。
 4. **开发新增图表与不确定性编码**：依次实现实验室算力区间图、招聘堆叠面积图、ECI 垂直置信区间；前三个验收通过后再评估是否加入芯片所有权可选图。
 5. **交互串联与 Explore 下沉**：接通跨图模型选择（序章赛道点选模型可定位至第一幕，无 ECI 则明确提示“No ECI record”）、章节预设切换、键盘路径与 `prefers-reduced-motion`；将三维地图、完整筛选与导出收纳至 Explore。
 6. **全面验收与报告素材输出**：执行数据测试、逻辑测试、生产构建、桌面/窄屏浏览器视觉走查（重点检查暗底对比度与文字重叠），整理 `docs/charts/` 作为报告设计理由的直接依据。
@@ -323,7 +323,7 @@ The system is what the race alone could never explain.
 
 ## 10. 本版明确不做
 
-- 不恢复 Chen 已删除的工作问卷、用途小图与两模型对比。
+- 不恢复 能力与披露 已删除的工作问卷、用途小图与两模型对比。
 - 不使用 `iframe` 拼接三个旧页面。
 - 不把公司财务、88 个单项基准分数强行塞入主线。
 - 不为数据中心伪造经纬度坐标，不把国家标签点说成园区位置。
