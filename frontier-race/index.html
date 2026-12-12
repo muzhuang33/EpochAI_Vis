@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0A0E14">
+  <title>Running the Frontier | Epoch AI Models</title>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="refinements.css"><link rel="stylesheet" href="campus-theme.css?v=6">
+  <script>if (location.search.indexOf("embed=1") >= 0) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<main class="page">
+  <header class="header"><div class="brand"><span class="brand-icon">●</span> THE FRONTIER TRACK</div></header>
+  <section class="intro"><div class="eyebrow">A story unfolding from 1950 to 2026</div><h1>Running the <span>frontier</span></h1><p>The track is empty in 1950. Then a lone runner appears. Over the next seventy-six years, others will catch up, surge ahead, and open entirely new paths. Who are they—and who brought them here?</p></section>
+  <section class="film" aria-label="Animated race of AI models">
+    <div class="film-top"><div class="film-meta"><div class="leader-card" id="leaderCard"><span>THE CURRENT LEADER</span><strong>Waiting for the first runner</strong><small>—</small></div><div class="film-badges"><span id="filmDate">1950 · 07</span><span id="filmCount">0 runners</span><span id="filmPace">The clock begins</span></div></div></div>
+    <div class="stage" id="stage"><canvas id="raceCanvas" aria-label="Models run to the right as training compute increases. Track lanes show parameter count; runner colors show model domains."></canvas><canvas id="runnerCanvas" aria-hidden="true"></canvas><div class="stage-vignette"></div><div class="stage-kicker">TRAINING COMPUTE →<br><strong>PARAMETERS ↑</strong></div><div class="lane-rail" id="laneRail" aria-label="Parameter count lanes"><span>≥ 100B</span><span>1B–100B</span><span>1M–1B</span><span>&lt; 1M</span><span>Unknown</span></div><div class="year-hero" id="yearHero" aria-hidden="true">1950</div><div class="story-narration" id="storyNarration" role="status" aria-live="polite" aria-atomic="true"><span id="narrationText"></span></div><div class="runner-tooltip hidden" id="runnerTooltip" role="tooltip"><strong id="tooltipName"></strong><span id="tooltipSummary"></span></div><div class="model-card hidden" id="modelCard" aria-live="polite"><button type="button" id="closeCard" aria-label="Close model details">×</button><div id="modelCardBody"></div></div></div>
+    <div class="timeline" aria-label="Time navigation"><div class="timeline-ticks" id="timelineTicks"></div><div class="timeline-focus"><strong id="timelineFocusYear">1950</strong><span id="timelineFocusMonth">Jul</span></div><input id="timeSlider" type="range" min="0" max="1000" step="1" value="0" aria-label="Choose a date on the timeline"><div class="timeline-ends"><span>1950</span><span>Drag to explore · Select a runner for details</span><span>2026</span></div></div>
+    <div class="controls"><button class="play-button" id="playButton" type="button" aria-label="Pause">Ⅱ</button><button class="restart-button" id="restartButton" type="button">↺ Restart</button><button class="restart-button" id="overviewButton" type="button">◎ Full view</button><label class="speed">Speed <select id="speedSelect" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label><div class="control-spacer"></div><div class="legend"><span><i class="legend-frontier"></i> Frontier marker</span><span><i class="legend-new"></i> New arrival</span></div></div>
+    <div class="domain-legend" aria-label="Runner colors by model domain"><span class="domain-legend-title">RUNNER COLORS <small>One displayed domain · select a runner for its full list</small></span><div class="domain-legend-items" id="domainLegend"></div></div>
+  </section>
+  <footer>Crowded compute ranges are stretched; distance is not a direct ratio. Compute and parameter counts may be estimates. Training compute is not a measure of model capability.</footer>
+</main>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
