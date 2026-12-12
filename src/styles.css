@@ -1346,8 +1346,9 @@ button:focus-visible {
   gap: 8px;
 }
 
-.atlas-lower > :only-child {
-  grid-column: 1 / -1;
+.atlas-lower-gap {
+  min-width: 0;
+  min-height: 0;
 }
 
 .atlas-lower > .symbol-legend,
@@ -1730,6 +1731,10 @@ button:focus-visible {
 
   .atlas-lower {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atlas-lower-gap {
+    display: none;
   }
 
   .atlas-side {

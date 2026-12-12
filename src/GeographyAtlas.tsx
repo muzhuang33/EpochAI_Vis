@@ -313,7 +313,8 @@ function LocationTrend({
   isIndex: boolean;
   features: AtlasFeature[];
 }) {
-  if (history.length < 2) return null;
+  // 没有时间序列时仍占住右侧副图的格子，避免左侧图例被拉满整行。
+  if (history.length < 2) return <div className="atlas-lower-gap" aria-hidden="true" />;
   const ids = [...new Set(history.flatMap((frame) => [...frame.byCountry.keys()]))];
   const peak = Math.max(1, ...history.map((frame) => frame.peak));
   const positive = history.flatMap((frame) => [...frame.byCountry.values()]).filter((value): value is number => value != null && value > 0);
